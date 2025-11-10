@@ -1,48 +1,52 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Owner Offer Suite — Home</title>
-<link rel="stylesheet" href="assets/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner Offer Suite — Home (compact)</title>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+
+<nav>
+  <div class="nav-title">Desert Rose Partners</div>
+  <a href="index.html">Home</a>
+  <a href="cohost-furnished.html">Cohost — Furnished</a>
+  <a href="cohost-unfurnished.html">Cohost — Unfurnished</a>
+  <a href="lease-furnished.html">Lease to Us — Furnished</a>
+  <a href="lease-unfurnished.html">Lease to Us — Unfurnished</a>
+</nav>
 <div class="container">
-  <div class="header">
-    <div class="brand">Desert Rose Partners</div>
-    <div class="nav">
-      <a href="index.html">Home</a>
-      <a href="cohost-furnished.html">Cohost — Furnished</a>
-      <a href="cohost-unfurnished.html">Cohost — Unfurnished</a>
-      <a href="lease-furnished.html">Lease to Us — Furnished</a>
-      <a href="lease-unfurnished.html">Lease to Us — Unfurnished</a>
+
+  <h1>Owner Offer Suite (compact)</h1>
+  <p>Four focused pages to estimate cohost owner net or a lease offer. No endless scrolling: controls, Ops Stops, and results sit side‑by‑side.</p>
+  <div class="grid-3">
+    <div class="card">
+      <h2>Cohost — Furnished</h2>
+      <p>Adjust baselines, tick Ops Stops, include fixed costs. See Owner Net and BASE Owner Net instantly.</p>
+      <a class="btn" href="cohost-furnished.html">Open</a>
+    </div>
+    <div class="card">
+      <h2>Cohost — Unfurnished</h2>
+      <p>Same as above; furnishing budget reference (doesn’t affect math).</p>
+      <a class="btn" href="cohost-unfurnished.html">Open</a>
+    </div>
+    <div class="card">
+      <h2>Lease to Us</h2>
+      <p>Offer = 95% × Rent Cap. Unfurnished can include furniture amortization (toggle on/off).</p>
+      <div style="display:flex; gap:10px;">
+        <a class="btn" href="lease-furnished.html">Furnished</a>
+        <a class="btn" href="lease-unfurnished.html">Unfurnished</a>
+      </div>
     </div>
   </div>
-  
-<h1>Owner Offer Suite (compact)</h1>
-<p class="hint">Four focused pages to estimate cohost owner net or a lease offer. No endless scrolling: controls, Ops Stops, and results sit side-by-side.</p>
-<div class="hero">
-  <div class="tile">
-    <h4>Cohost — Furnished</h4>
-    <p>Adjust baselines, tick Ops Stops, include fixed costs. See Owner Net and BASE Owner Net instantly.</p>
-    <p><a class="btn" href="cohost-furnished.html">Open</a></p>
-  </div>
-  <div class="tile">
-    <h4>Cohost — Unfurnished</h4>
-    <p>Same as above; furnishing budget reference (doesn’t affect math).</p>
-    <p><a class="btn" href="cohost-unfurnished.html">Open</a></p>
-  </div>
-  <div class="tile">
-    <h4>Lease to Us</h4>
-    <p>Offer = 95% × Rent Cap. Unfurnished can include furniture amortization (toggle on/off).</p>
-    <div class="inline">
-      <a class="btn" href="lease-furnished.html">Furnished</a>
-      <a class="btn" href="lease-unfurnished.html">Unfurnished</a>
-    </div>
-  </div>
-</div>
 
   <div class="footer">© Desert Rose Partners — Owner Offer Suite (compact)</div>
 </div>
+<link rel="preload" href="assets/model.js" as="script">
 <script src="assets/model.js"></script>
+<script src="assets/utils.js"></script>
+
 </body>
 </html>

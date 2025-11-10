@@ -1,137 +1,113 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cohost — Unfurnished</title>
-<link rel="stylesheet" href="assets/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cohost — Unfurnished (compact)</title>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+
+<nav>
+  <div class="nav-title">Desert Rose Partners</div>
+  <a href="index.html">Home</a>
+  <a href="cohost-furnished.html">Cohost — Furnished</a>
+  <a href="cohost-unfurnished.html">Cohost — Unfurnished</a>
+  <a href="lease-furnished.html">Lease to Us — Furnished</a>
+  <a href="lease-unfurnished.html">Lease to Us — Unfurnished</a>
+</nav>
 <div class="container">
-  <div class="header">
-    <div class="brand">Desert Rose Partners</div>
-    <div class="nav">
-      <a href="index.html">Home</a>
-      <a href="cohost-furnished.html">Cohost — Furnished</a>
-      <a href="cohost-unfurnished.html">Cohost — Unfurnished</a>
-      <a href="lease-furnished.html">Lease to Us — Furnished</a>
-      <a href="lease-unfurnished.html">Lease to Us — Unfurnished</a>
-    </div>
-  </div>
-  <p class="hint">Cohost assumes owner furnishes; the example budget below is just a reference and does not affect the math.</p>
-<div class="grid">
-  <div class="card">
-    <h3>Neighborhood & Unit</h3>
-    <div class="body">
-      <div class="input-row">
-        <div><label>Neighborhood</label><select id="nbh"></select></div>
-        <div><label>Unit</label><select id="unit"><option>Studio</option><option>1BR</option><option>2BR</option></select></div>
-      </div>
-      <div class="note">ADR & occupancy load from neighborhood baselines automatically.</div>
-    </div>
-  </div>
 
-  <div class="card">
-    <h3>Ops Stops (check if common)</h3>
-    <div class="body ops" id="ops"></div>
-  </div>
-
-  <div class="card">
-    <h3>Owner Net (estimated)</h3>
-    <div class="body">
-      <div class="kv">
-        <div class="k">Gross (ADR × nights × occ)</div><div class="v" id="gross">—</div>
-        <div class="k">Expected stays / month</div><div class="v" id="stays">—</div>
-        <div class="k">Variable expenses (per stay × stays)</div><div class="v" id="var">—</div>
-        <div class="k">Cohost Fee</div><div class="v" id="fee">—</div>
-        <div class="k">Fixed expenses</div><div class="v" id="fixed">—</div>
-        <hr class="sep" style="grid-column:1/3">
-        <div class="k">Owner Net</div><div class="v total" id="net">—</div>
-        <div class="k">BASE Owner Net (baseline ADR/Occ)</div><div class="v" id="base">—</div>
-      </div>
+  <div class="row">
+    <div class="box">
+      <h3>Neighborhood &amp; Unit</h3>
+      <label>Neighborhood</label>
+      <select id="neigh"></select>
+      <label>Unit</label>
+      <select id="unit"></select>
+      <div class="help">ADR &amp; occupancy load from neighborhood baselines automatically.</div>
     </div>
-  </div>
-</div>
 
-<div class="grid" style="grid-template-columns:1fr 1fr;">
-  <div class="card">
-    <h3>Fixed costs (monthly)</h3>
-    <div class="body">
-      <div class="input-row">
-        <div class="inline"><input type="checkbox" id="internet" checked><label for="internet">Internet</label></div>
-        <div class="inline" style="justify-content:flex-end;gap:6px">
-          <input type="number" id="internetVal" value="300" min="0" step="10" style="width:120px">
-          <span class="badge">MAD / month</span>
-        </div>
-      </div>
-      <div class="input-row">
-        <div class="inline"><input type="checkbox" id="insurance" checked><label for="insurance">Insurance</label></div>
-        <div class="inline" style="justify-content:flex-end;gap:6px">
-          <input type="number" id="insuranceVal" value="120" min="0" step="10" style="width:120px">
-          <span class="badge">MAD / month</span>
-        </div>
-      </div>
-      <div class="input-row">
-        <div class="inline"><input type="checkbox" id="hoa"><label for="hoa">HOA</label></div>
-        <div class="inline" style="justify-content:flex-end;gap:6px">
-          <input type="number" id="hoaVal" value="0" min="0" step="10" style="width:120px">
-          <span class="badge">MAD / month</span>
-        </div>
-      </div>
-      <div class="input-row">
-        <div><label>Cohost fee %</label><input type="number" id="feePct" value="22" min="10" max="35" step="1"></div>
-        <div class="inline" style="justify-content:flex-end"><button class="btn" id="calcBtn">Calculate</button></div>
-      </div>
-      <div class="note">We’ll confirm exact utilities/fees before finalizing.</div>
+    <div class="box">
+      <h3>Ops Stops (check if common)</h3>
+      <div id="opsStops" class="stack"></div>
+    </div>
+
+    <div class="box">
+      <h3>Owner Net (estimated)</h3>
+      <div class="kpi"><span>Gross (ADR × nights × occ)</span><b id="k_gross">—</b></div>
+      <div class="kpi"><span>Expected stays / month</span><b id="k_stays">—</b></div>
+      <div class="kpi"><span>Variable expenses (per stay × stays)</span><b id="k_var">—</b></div>
+      <div class="kpi"><span>Cohost Fee</span><b id="k_fee">—</b></div>
+      <div class="kpi"><span>Fixed expenses</span><b id="k_fixed">—</b></div>
+      <div class="kpi"><span><b>Owner Net</b></span><b id="k_net">—</b></div>
+      <div class="kpi"><span>BASE Owner Net (baseline ADR/Occ)</span><b id="k_base">—</b></div>
     </div>
   </div>
 
-  <div class="card">
-    <h3>Tips</h3>
-    <div class="body">
-      <div class="note">Ops Stops reduce ADR and occupancy. More Ops Stops = lower Gross and lower Owner Net.</div>
-      <div class="note">Change numbers at the top of <code>assets/model.js</code> any time—no coding needed.</div>
+  <div class="row" style="margin-top:18px;">
+    <div class="box">
+      <h3>Fixed costs (monthly)</h3>
+      <label><input type="checkbox" id="f_internet" checked> Internet</label>
+      <input id="i_internet" type="number" value="300">
+      <label><input type="checkbox" id="f_insurance" checked> Insurance</label>
+      <input id="i_insurance" type="number" value="120">
+      <label><input type="checkbox" id="f_hoa"> HOA</label>
+      <input id="i_hoa" type="number" value="0">
+      <label>Cohost fee %</label>
+      <input id="i_fee" type="number" value="22">
+      <div style="margin-top:10px;"><button id="btnCalc" class="btn">Calculate</button></div>
+      <div class="help">We’ll confirm exact utilities/fees before finalizing.</div>
+    </div>
+    <div class="box">
+      <h3>Tips</h3>
+      <div class="help">Ops Stops reduce ADR and occupancy. More Ops Stops = lower Gross and lower Owner Net.</div>
+      <div class="help">Furnishing is assumed to be provided by owner. The example budget is reference only; doesn’t affect math.</div>
     </div>
   </div>
-</div>
-
-<script>
-(function init(){
-  const nbhSel = document.querySelector("#nbh");
-  for(const n of Object.keys(BASELINES.neighborhoods)){
-    const o = document.createElement("option"); o.textContent=n; nbhSel.appendChild(o);
-  }
-  const opsDiv = document.querySelector("#ops");
-  for(const [key, cfg] of Object.entries(BASELINES.opsPenalties)){
-    const d = document.createElement("label");
-    d.className="pill";
-    d.innerHTML = `<input type="checkbox" data-op="${key}"><span>${cfg.label}</span>`;
-    opsDiv.appendChild(d);
-  }
-  document.querySelector("#calcBtn").addEventListener("click", recalc);
-  recalc();
-})();
-function recalc(){
-  const q=(s)=>document.querySelector(s);
-  const qa=(s)=>Array.from(document.querySelectorAll(s));
-  const nbh=q("#nbh").value, unit=q("#unit").value;
-  const opsKeys=qa("input[type=checkbox][data-op]:checked").map(c=>c.getAttribute("data-op"));
-  const internet=q("#internet").checked?Number(q("#internetVal").value||0):0;
-  const insurance=q("#insurance").checked?Number(q("#insuranceVal").value||0):0;
-  const hoa=q("#hoa").checked?Number(q("#hoaVal").value||0):0;
-  const feePct=Number(q("#feePct").value||BASELINES.cohostFeePct);
-  const out=calcCohost({nbh,unit,internet,insurance,hoa,feePct,opsKeys}); if(!out)return;
-  q("#gross").textContent=money(out.gross);
-  q("#stays").textContent=(Math.round(out.stays*10)/10).toString();
-  q("#var").textContent=`${money(out.varPerStay)} × ${(Math.round(out.stays*10)/10)} = ${money(out.varTotal)}`;
-  q("#fee").textContent=money(out.fee)+` (${feePct}%)`;
-  q("#fixed").textContent=money(out.fixed);
-  q("#net").textContent=money(out.ownerNet);
-  q("#base").textContent=money(out.baseOwnerNet);
-}
-</script>
 
   <div class="footer">© Desert Rose Partners — Owner Offer Suite (compact)</div>
 </div>
+<link rel="preload" href="assets/model.js" as="script">
 <script src="assets/model.js"></script>
+<script src="assets/utils.js"></script>
+
+<script>
+(function(){
+  const d = window.DRP;
+  const neigh = document.getElementById('neigh');
+  const unit = document.getElementById('unit');
+  d.buildNeighborhoodSelect(neigh);
+  d.buildUnitSelect(unit);
+  d.buildOpsStops(document.getElementById('opsStops'));
+  neigh.value = 'Gueliz'; unit.value = 'Studio';
+
+  function gatherFixed() { 
+    const internet = document.getElementById('f_internet').checked ? Number(document.getElementById('i_internet').value||0) : 0;
+    const insurance= document.getElementById('f_insurance').checked ? Number(document.getElementById('i_insurance').value||0) : 0;
+    const hoa      = document.getElementById('f_hoa').checked ? Number(document.getElementById('i_hoa').value||0) : 0;
+    const feePct   = Number(document.getElementById('i_fee').value || 22);
+    return { internet, insurance, hoa, feePct };
+  }
+
+  function run(){
+    const res = d.calcCohost({
+      neigh: neigh.value, unit: unit.value, ...gatherFixed()
+    });
+    if(!res) return;
+    d.setKPI('k_gross', res.gross);
+    d.setText('k_stays', (res.stays).toFixed(1));
+    d.setKPI('k_var', res.varTotal);
+    d.setKPI('k_fee', res.cohostFee);
+    d.setKPI('k_fixed', res.fixed);
+    d.setKPI('k_net', res.ownerNet);
+    d.setKPI('k_base', res.baseNet);
+  }
+
+  document.getElementById('btnCalc').addEventListener('click', run);
+  run();
+})();
+</script>
 </body>
 </html>

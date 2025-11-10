@@ -1,99 +1,101 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lease to Us — Unfurnished</title>
-<link rel="stylesheet" href="assets/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lease to Us — Unfurnished (compact)</title>
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+
+<nav>
+  <div class="nav-title">Desert Rose Partners</div>
+  <a href="index.html">Home</a>
+  <a href="cohost-furnished.html">Cohost — Furnished</a>
+  <a href="cohost-unfurnished.html">Cohost — Unfurnished</a>
+  <a href="lease-furnished.html">Lease to Us — Furnished</a>
+  <a href="lease-unfurnished.html">Lease to Us — Unfurnished</a>
+</nav>
 <div class="container">
-  <div class="header">
-    <div class="brand">Desert Rose Partners</div>
-    <div class="nav">
-      <a href="index.html">Home</a>
-      <a href="cohost-furnished.html">Cohost — Furnished</a>
-      <a href="cohost-unfurnished.html">Cohost — Unfurnished</a>
-      <a href="lease-furnished.html">Lease to Us — Furnished</a>
-      <a href="lease-unfurnished.html">Lease to Us — Unfurnished</a>
+
+  <div class="row">
+    <div class="box">
+      <h3>Neighborhood &amp; Unit</h3>
+      <label>Neighborhood</label><select id="neigh"></select>
+      <label>Unit</label><select id="unit"></select>
+
+      <h3 style="margin-top:14px;">Include furnishing amortization</h3>
+      <label><input type="checkbox" id="ck_amort" checked> Amortize</label>
+      <div class="row" style="grid-template-columns:1fr 1fr;">
+        <div><label>Budget (MAD)</label><input id="i_budget" type="number" value="30000"></div>
+        <div><label>Months</label><input id="i_months" type="number" value="24"></div>
+      </div>
+
+      <div style="margin-top:10px;"><button id="btnCalc" class="btn">Calculate</button></div>
+      <div class="help">Tip: uncheck if owner furnishes (you don’t finance).</div>
+    </div>
+
+    <div class="box">
+      <h3>Ops Stops (check if common)</h3>
+      <div id="opsStops" class="stack"></div>
+    </div>
+
+    <div class="box">
+      <h3>Suggested rent (offer)</h3>
+      <div class="kpi"><span>Gross</span><b id="k_gross">—</b></div>
+      <div class="kpi"><span>Expected stays / month</span><b id="k_stays">—</b></div>
+      <div class="kpi"><span>Variable expenses (per stay)</span><b id="k_varps">—</b></div>
+      <div class="kpi"><span>Fixed expenses (assumed)</span><b id="k_fixed">0</b></div>
+      <div class="kpi"><span>Target margin</span><b id="k_margin">—</b></div>
+      <div class="kpi"><span>Furniture amortization</span><b id="k_amort">—</b></div>
+      <div class="kpi"><span>Rent cap (after ops penalties)</span><b id="k_cap">—</b></div>
+      <div class="kpi"><span><b>Offer = 95% × Rent Cap</b></span><b id="k_offer">—</b></div>
+      <div class="kpi"><span>Avg stay (nights)</span><b id="k_avg">—</b></div>
     </div>
   </div>
-  
-<div class="grid">
-  <div class="card">
-    <h3>Neighborhood & Unit</h3>
-    <div class="body">
-      <div class="input-row">
-        <div><label>Neighborhood</label><select id="nbh"></select></div>
-        <div><label>Unit</label><select id="unit"><option>Studio</option><option>1BR</option><option>2BR</option></select></div>
-      </div>
-      <h3 style="margin-top:10px">Include furnishing amortization</h3>
-      <div class="input-row">
-        <div class="inline"><input type="checkbox" id="amortOn" checked><label for="amortOn">Amortize</label></div>
-        <div></div>
-      </div>
-      <div class="input-row">
-        <div><label>Budget (MAD)</label><input type="number" id="budget" value="30000" step="100"></div>
-        <div><label>Months</label><input type="number" id="months" value="24" step="1"></div>
-      </div>
-      <button class="btn" id="calcBtn">Calculate</button>
-      <div class="note">Tip: uncheck if owner furnishes (you don’t finance).</div>
-    </div>
-  </div>
-  <div class="card"><h3>Ops Stops (check if common)</h3><div class="body ops" id="ops"></div></div>
-  <div class="card">
-    <h3>Suggested rent (offer)</h3>
-    <div class="body">
-      <div class="kv">
-        <div class="k">Gross</div><div class="v" id="gross">—</div>
-        <div class="k">Expected stays / month</div><div class="v" id="stays">—</div>
-        <div class="k">Variable expenses (per stay)</div><div class="v" id="varPerStay">—</div>
-        <div class="k">Fixed expenses (assumed)</div><div class="v" id="fixed">—</div>
-        <div class="k">Target margin</div><div class="v" id="margin">—</div>
-        <div class="k">Furniture amortization</div><div class="v" id="amort">—</div>
-        <div class="k">Rent cap (after ops penalties)</div><div class="v" id="cap">—</div>
-        <hr class="sep" style="grid-column:1/3">
-        <div class="k">Offer = 95% × Rent Cap</div><div class="v total" id="offer">—</div>
-        <div class="k">Avg stay (nights)</div><div class="v" id="avg">3.0</div>
-      </div>
-    </div>
-  </div>
-</div>
-<script>
-(function init(){
-  const nbhSel = document.querySelector("#nbh");
-  for(const n of Object.keys(BASELINES.neighborhoods)){ const o=document.createElement("option"); o.textContent=n; nbhSel.appendChild(o); }
-  const opsDiv = document.querySelector("#ops");
-  for(const [key, cfg] of Object.entries(BASELINES.opsPenalties)){
-    const d=document.createElement("label"); d.className="pill";
-    d.innerHTML = `<input type="checkbox" data-op="${key}"><span>${cfg.label}</span>`;
-    opsDiv.appendChild(d);
-  }
-  document.querySelector("#calcBtn").addEventListener("click", recalc);
-  recalc();
-})();
-function recalc(){
-  const q=(s)=>document.querySelector(s);
-  const qa=(s)=>Array.from(document.querySelectorAll(s));
-  const nbh=q("#nbh").value, unit=q("#unit").value;
-  const opsKeys=qa("input[type=checkbox][data-op]:checked").map(c=>c.getAttribute("data-op"));
-  const amortOn=q("#amortOn").checked;
-  const budget=Number(q("#budget").value||0);
-  const months=Math.max(1, Number(q("#months").value||1));
-  const amort=amortOn ? (budget/months) : 0;
-  const out=calcLease({nbh,unit,opsKeys,amortizeMonthly:amort}); if(!out)return;
-  q("#gross").textContent=money(out.gross);
-  q("#stays").textContent=(Math.round(out.stays*10)/10).toString();
-  q("#varPerStay").textContent=money(out.varPerStay);
-  q("#fixed").textContent=money(out.fixed);
-  q("#margin").textContent=money(out.targetMargin);
-  q("#amort").textContent=money(out.amort);
-  q("#cap").textContent=money(out.rentCap);
-  q("#offer").textContent=money(out.offer);
-}
-</script>
 
   <div class="footer">© Desert Rose Partners — Owner Offer Suite (compact)</div>
 </div>
+<link rel="preload" href="assets/model.js" as="script">
 <script src="assets/model.js"></script>
+<script src="assets/utils.js"></script>
+
+<script>
+(function(){
+  const d = window.DRP;
+  const neigh = document.getElementById('neigh');
+  const unit = document.getElementById('unit');
+  d.buildNeighborhoodSelect(neigh);
+  d.buildUnitSelect(unit);
+  d.buildOpsStops(document.getElementById('opsStops'));
+  neigh.value='Gueliz'; unit.value='Studio';
+
+  function run(){
+    let amortMonthly = 0;
+    if (document.getElementById('ck_amort').checked) { 
+      const budget = Number(document.getElementById('i_budget').value||0);
+      const months = Math.max(1, Number(document.getElementById('i_months').value||1));
+      amortMonthly = budget / months;
+    }
+    const res = d.calcLease({
+      neigh:neigh.value, unit:unit.value, stopsCount: d.selectedStops().length,
+      internet:0, insurance:0, hoa:0, amortizeMonthly: amortMonthly
+    });
+    if(!res) return;
+    d.setKPI('k_gross', res.gross);
+    d.setText('k_stays', res.stays.toFixed(1));
+    d.setKPI('k_varps', res.varPerStay);
+    d.setKPI('k_fixed', res.fixed);
+    d.setText('k_margin', Math.round(res.marginPct*100)+'%');
+    d.setKPI('k_amort', amortMonthly);
+    d.setKPI('k_cap', res.rentCap);
+    d.setKPI('k_offer', res.offer);
+    d.setText('k_avg', '3.0');
+  }
+  document.getElementById('btnCalc').addEventListener('click', run);
+  run();
+})();
+</script>
 </body>
 </html>
